@@ -1,0 +1,1801 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f47721">
+<meta name="description" content="Explore CrossBrowser Pro, an automated cross-browser testing platform built using MERN Stack and Playwright.">
+<title>CrossBrowser Pro | Automated Browser Testing</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+:root{
+  --orange:#f47721;
+  --orange-dark:#e65d10;
+  --orange-light:#fff1e6;
+  --ink:#172033;
+  --muted:#69758b;
+  --white:#fff;
+  --bg:#fafbfc;
+  --line:#e9edf2;
+  --navy:#111a2e;
+  --green:#16a36a;
+  --red:#e34f58;
+  --purple:#7668e9;
+  --radius:18px;
+  --shadow:0 14px 45px rgba(23,32,51,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{
+  font-family:'DM Sans',sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  overflow-x:hidden;
+}
+button,input{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer}
+.container{width:min(1160px,calc(100% - 44px));margin:auto}
+.section{padding:100px 0}
+.section-heading{max-width:690px;margin:0 auto 48px;text-align:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 12px;border-radius:30px;
+  background:var(--orange-light);color:var(--orange-dark);
+  font-size:11px;font-weight:800;letter-spacing:1.1px;
+}
+.eyebrow i{width:14px;height:14px}
+.section-heading h2{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(30px,4vw,45px);
+  line-height:1.15;letter-spacing:-1.5px;
+  margin:18px 0 13px;
+}
+.section-heading p{font-size:14px;color:var(--muted);line-height:1.8}
+.gradient-text{color:var(--orange)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:9px;padding:13px 20px;border:1px solid transparent;
+  border-radius:10px;font-size:12px;font-weight:800;
+  transition:.25s ease;
+}
+.btn-primary{background:var(--orange);color:#fff;box-shadow:0 7px 20px #f4772130}
+.btn-primary:hover{background:var(--orange-dark);transform:translateY(-2px);box-shadow:0 12px 24px #f4772140}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-dark:hover{background:#263653;transform:translateY(-2px)}
+.btn-outline{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-outline:hover{border-color:var(--orange);color:var(--orange)}
+.btn-white{background:#fff;color:var(--orange-dark)}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0002}
+.btn i{width:15px;height:15px}
+
+/* NAVIGATION */
+.navbar{
+  height:76px;position:sticky;top:0;z-index:1000;
+  background:#ffffffed;backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-icon{
+  width:39px;height:39px;border-radius:11px;
+  background:var(--orange);color:#fff;
+  display:grid;place-items:center;
+  box-shadow:0 5px 13px #f4772130;
+}
+.brand-icon i{width:22px;height:22px}
+.brand-name{font-family:'Space Grotesk';font-size:18px;font-weight:700;letter-spacing:-.6px}
+.brand-name span{color:var(--orange)}
+.brand-sub{display:block;font-size:8px;letter-spacing:1.6px;color:#8992a3;font-weight:700}
+.nav-links{display:flex;align-items:center;gap:27px}
+.nav-links a{font-size:12px;font-weight:700;color:#69758b;transition:.2s}
+.nav-links a:hover{color:var(--orange)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.menu-toggle{display:none;background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px}
+
+/* HERO */
+.hero{
+  position:relative;overflow:hidden;
+  padding:78px 0 85px;
+  background:linear-gradient(135deg,#fff 40%,#fff8f1 100%);
+}
+.hero:before{
+  content:"";position:absolute;width:550px;height:550px;
+  right:-150px;top:-170px;border-radius:50%;
+  background:radial-gradient(circle,#f477211b,transparent 70%);
+}
+.hero-grid{
+  position:relative;display:grid;
+  grid-template-columns:1fr 1.04fr;
+  align-items:center;gap:65px;
+}
+.hero-copy .eyebrow{margin-bottom:23px}
+.hero h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(42px,5.3vw,67px);
+  letter-spacing:-3px;line-height:1.06;
+  max-width:580px;
+}
+.hero h1 span{color:var(--orange)}
+.hero-description{
+  color:var(--muted);font-size:15px;
+  line-height:1.9;max-width:490px;margin:23px 0 27px;
+}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.hero-trust{display:flex;align-items:center;gap:18px;margin-top:32px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:7px;color:#68758a;font-size:10px;font-weight:700}
+.trust-item i{width:15px;color:var(--green)}
+.hero-visual{position:relative;min-width:0}
+.browser-window{
+  background:#fff;border:1px solid #e8eaf0;
+  border-radius:16px;box-shadow:0 30px 80px #17203319;
+  overflow:hidden;transform:perspective(1200px) rotateY(-3deg);
+}
+.browser-top{
+  display:flex;align-items:center;gap:7px;padding:13px 16px;
+  background:#fafbfc;border-bottom:1px solid var(--line);
+}
+.dot{width:8px;height:8px;border-radius:50%}
+.dot.red{background:#ff6a66}.dot.yellow{background:#ffbe45}.dot.green{background:#38c879}
+.address-bar{
+  flex:1;text-align:center;margin-left:35px;margin-right:35px;
+  padding:6px;border:1px solid var(--line);border-radius:6px;
+  color:#8a94a5;font-size:9px;
+}
+.mock-dashboard{padding:20px}
+.mock-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.mock-title{font-family:'Space Grotesk';font-size:16px;font-weight:700}
+.mock-live{font-size:9px;color:var(--green);font-weight:800}
+.mock-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.mock-stat{padding:13px 10px;border:1px solid var(--line);border-radius:9px}
+.mock-stat strong{display:block;font-size:22px;font-family:'Space Grotesk'}
+.mock-stat span{font-size:9px;color:var(--muted)}
+.mock-stat.orange strong{color:var(--orange)}
+.mock-table{margin-top:16px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mock-row{display:grid;grid-template-columns:1.3fr .8fr .7fr;gap:8px;padding:12px;border-bottom:1px solid var(--line);font-size:9px;align-items:center}
+.mock-row:last-child{border:0}
+.mock-head{background:#fafbfc;color:#8a94a5;font-weight:800;font-size:8px}
+.mock-status{padding:4px 7px;border-radius:20px;width:max-content;font-size:8px;font-weight:800}
+.pass{background:#e8f8f0;color:var(--green)}
+.fail{background:#fff0ef;color:var(--red)}
+.mock-browser-icons{display:flex;gap:6px}
+.browser-chip{background:#f4f5fa;border:1px solid #eaecf2;border-radius:6px;padding:6px;font-size:8px;font-weight:800}
+.floating-tag{
+  position:absolute;background:#fff;border:1px solid var(--line);
+  border-radius:10px;padding:11px 14px;box-shadow:var(--shadow);
+  font-size:10px;font-weight:800;
+}
+.floating-tag i{color:var(--green);vertical-align:middle;margin-right:5px;width:14px}
+.tag-one{left:-32px;bottom:45px}
+.tag-two{right:-20px;top:55px}
+
+/* TRUST STRIP */
+.trust-strip{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:23px 0}
+.trust-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.trust-label{font-size:10px;color:#9aa2b0;font-weight:800;letter-spacing:1px}
+.trust-tech{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+.tech-word{font-family:'Space Grotesk';font-weight:700;color:#7c879a;font-size:14px}
+
+/* FEATURES */
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.feature-card{
+  padding:25px;background:#fff;border:1px solid var(--line);
+  border-radius:15px;transition:.25s;
+}
+.feature-card:hover{transform:translateY(-5px);border-color:#f8c39e;box-shadow:var(--shadow)}
+.feature-icon{
+  width:43px;height:43px;display:grid;place-items:center;
+  border-radius:12px;background:var(--orange-light);color:var(--orange);
+  margin-bottom:20px;
+}
+.feature-icon i{width:21px}
+.feature-card h3{font-size:15px;margin-bottom:9px}
+.feature-card p{font-size:11px;line-height:1.8;color:var(--muted)}
+
+/* DEMO */
+.demo-section{background:#111a2e;color:#fff;position:relative;overflow:hidden}
+.demo-section:before{
+  content:"";position:absolute;width:500px;height:500px;right:-200px;top:-180px;
+  background:radial-gradient(circle,#f4772125,transparent 70%);
+}
+.demo-section .section-heading{position:relative}
+.demo-section .section-heading p{color:#a6b0c5}
+.demo-section .section-heading h2{color:#fff}
+.demo-panel{
+  position:relative;background:#fff;color:var(--ink);
+  border-radius:17px;border:1px solid #ffffff25;
+  overflow:hidden;box-shadow:0 25px 75px #0004;
+}
+.demo-panel-head{
+  padding:18px 23px;background:#fafbfc;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
+}
+.demo-panel-head strong{font-size:13px}
+.demo-panel-head span{font-size:9px;color:var(--muted)}
+.demo-body{padding:25px}
+.demo-form{display:grid;grid-template-columns:1fr auto;gap:10px}
+.demo-input{
+  width:100%;padding:13px 14px;border:1px solid #dfe4ed;
+  border-radius:9px;outline:none;font-size:12px;
+}
+.demo-input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #f4772115}
+.demo-options{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.demo-option{
+  display:flex;align-items:center;gap:7px;padding:9px 12px;
+  background:#fff;border:1px solid var(--line);border-radius:8px;
+  font-size:10px;font-weight:700;cursor:pointer;
+}
+.demo-option input{accent-color:var(--orange)}
+.demo-note{font-size:10px;color:var(--muted);margin-top:12px}
+.demo-results{display:none;margin-top:25px;border-top:1px solid var(--line);padding-top:22px}
+.demo-results.show{display:block;animation:fadeUp .4s ease}
+.demo-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.result-stat{padding:14px;border:1px solid var(--line);border-radius:10px}
+.result-stat strong{display:block;font-family:'Space Grotesk';font-size:23px}
+.result-stat span{font-size:9px;color:var(--muted)}
+.result-stat.good strong{color:var(--green)}
+.result-stat.bad strong{color:var(--red)}
+.demo-result-row{
+  display:grid;grid-template-columns:1.2fr .7fr .6fr;
+  align-items:center;gap:10px;padding:12px 5px;
+  border-bottom:1px solid var(--line);font-size:10px;
+}
+.demo-result-row:first-child{margin-top:15px}
+.demo-progress{height:6px;border-radius:20px;background:#edf0f4;overflow:hidden;margin-top:17px}
+.demo-progress span{display:block;height:100%;width:0;background:var(--orange);transition:width .4s}
+.demo-loading{display:none;color:var(--muted);font-size:11px;margin-top:12px}
+.demo-loading.show{display:block}
+.demo-footnote{margin-top:16px;font-size:9px;color:#9aa3b1}
+
+/* WORKFLOW */
+.workflow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step-card{position:relative;padding:22px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.step-no{font-family:'Space Grotesk';font-size:28px;font-weight:700;color:#f5b98f}
+.step-card h3{font-size:13px;margin:12px 0 8px}
+.step-card p{font-size:10px;line-height:1.8;color:var(--muted)}
+.step-card:after{
+  content:"";position:absolute;right:-10px;top:34px;width:18px;height:1px;
+  background:#f4a66e;z-index:2;
+}
+.step-card:last-child:after{display:none}
+
+/* ARCHITECTURE */
+.architecture-section{background:#fff}
+.architecture{
+  max-width:820px;margin:auto;padding:30px;
+  border:1px solid var(--line);border-radius:18px;
+  background:#fafbfc;text-align:center;
+}
+.arch-box{
+  padding:17px;border:1px solid #e4e7ef;border-radius:11px;
+  background:#fff;box-shadow:0 5px 16px #17203308;
+}
+.arch-box b{font-size:13px;display:block}
+.arch-box small{font-size:10px;color:var(--muted)}
+.arch-box.orange{background:#fff5ed;border-color:#f6c7a5}
+.arch-box.navy{background:#17233c;border-color:#17233c;color:#fff}
+.arch-box.navy small{color:#b5bfd0}
+.arch-arrow{color:var(--orange);font-size:22px;padding:6px}
+.arch-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* TECHNOLOGY */
+.tech-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.tech-card{
+  background:#fff;border:1px solid var(--line);border-radius:13px;
+  padding:19px;text-align:center;
+}
+.tech-symbol{
+  width:44px;height:44px;border-radius:12px;margin:0 auto 12px;
+  background:var(--orange-light);color:var(--orange);
+  display:grid;place-items:center;font-family:'Space Grotesk';font-weight:800;
+}
+.tech-card h3{font-size:12px}
+.tech-card p{font-size:9px;color:var(--muted);margin-top:5px}
+
+/* CODE WALKTHROUGH */
+.code-section{background:#111a2e;color:#fff}
+.code-section .section-heading h2{color:#fff}
+.code-section .section-heading p{color:#aab4c7}
+.code-layout{display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:start}
+.code-sidebar,.code-main{
+  border:1px solid #ffffff18;border-radius:13px;background:#18243c;overflow:hidden;
+}
+.code-sidebar{padding:12px}
+.code-sidebar-label{font-size:9px;color:#8c9ab3;letter-spacing:1px;padding:9px}
+.code-tab{
+  width:100%;padding:11px 10px;border:0;border-radius:7px;
+  background:transparent;color:#aebbd0;text-align:left;
+  display:flex;gap:9px;align-items:center;font-size:10px;
+}
+.code-tab:hover,.code-tab.active{background:#263653;color:#fff}
+.code-tab.active{box-shadow:inset 3px 0 var(--orange)}
+.code-tab i{width:14px;color:#f4a36c}
+.code-main-head{
+  padding:14px 17px;border-bottom:1px solid #ffffff17;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.code-main-head strong{font-family:'DM Mono';font-size:10px;color:#ffbd8c}
+.code-main-head span{font-size:9px;color:#8998b0}
+.code-description{padding:19px 20px 8px}
+.code-description h3{font-size:15px;margin-bottom:7px}
+.code-description p{font-size:10px;color:#a9b5c9;line-height:1.8}
+.code-window{
+  margin:14px;border:1px solid #ffffff16;border-radius:9px;
+  background:#0c1424;overflow:hidden;
+}
+.code-window-head{padding:9px 13px;border-bottom:1px solid #ffffff13;color:#8292aa;font-size:9px}
+.code-window pre{
+  padding:17px;overflow:auto;max-height:380px;
+  color:#d9e4f7;font:10px/1.8 'DM Mono',monospace;
+  white-space:pre;tab-size:2;
+}
+.code-explain{
+  margin:14px;padding:16px;background:#202f4b;border-radius:9px;
+  border-left:3px solid var(--orange);
+}
+.code-explain b{font-size:11px;color:#ffbd8c}
+.code-explain p{font-size:10px;line-height:1.8;color:#c2cde0;margin-top:6px}
+.copy-code{
+  background:#2a3a58;border:1px solid #ffffff20;color:#fff;
+  padding:7px 10px;border-radius:6px;font-size:9px;
+}
+.copy-code:hover{background:var(--orange)}
+
+/* API */
+.api-list{display:grid;gap:9px}
+.api-row{
+  display:grid;grid-template-columns:65px 1fr 1.3fr;
+  align-items:center;gap:15px;padding:14px 17px;
+  background:#fff;border:1px solid var(--line);border-radius:10px;
+}
+.method{font:800 9px 'DM Mono';padding:6px;border-radius:5px;text-align:center}
+.get{background:#eaf4ff;color:#3274c7}
+.post{background:#e8f8ef;color:#168b5b}
+.patch{background:#fff4e7;color:#cb7b20}
+.delete{background:#fff0ef;color:#d44d55}
+.api-row code{font:10px 'DM Mono';color:#37445b;overflow-wrap:anywhere}
+.api-row p{font-size:10px;color:var(--muted)}
+
+/* BEGINNER GUIDE */
+.guide-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.guide-card{padding:23px;background:#fff;border:1px solid var(--line);border-radius:13px}
+.guide-card h3{font-size:14px;margin-bottom:11px;display:flex;gap:9px;align-items:center}
+.guide-card h3 i{color:var(--orange);width:17px}
+.guide-card p{font-size:10px;color:var(--muted);line-height:1.8;margin-bottom:12px}
+.guide-card pre{
+  background:#111a2e;color:#f8c79e;padding:14px;
+  border-radius:8px;overflow:auto;font:10px/1.8 'DM Mono';
+}
+.guide-card .hint{font-size:9px;color:#a0a9b7;margin-top:9px}
+
+/* ADVERTISEMENT */
+.ad-section{padding:70px 0;background:#fff}
+.uncodemy-ad{
+  position:relative;overflow:hidden;
+  background:linear-gradient(115deg,#fff3e8,#fff 65%);
+  border:1px solid #f6d7c0;border-radius:20px;
+  padding:40px 45px;display:grid;
+  grid-template-columns:1.2fr .8fr;align-items:center;gap:25px;
+}
+.uncodemy-ad:after{
+  content:"";position:absolute;width:340px;height:340px;
+  right:-100px;top:-150px;border-radius:50%;
+  background:#f4772110;
+}
+.uc-logo{width:170px;height:auto;max-width:100%;object-fit:contain;margin-bottom:24px}
+.ad-tag{font-size:9px;letter-spacing:1.3px;color:var(--orange-dark);font-weight:800}
+.uncodemy-ad h2{
+  font-family:'Space Grotesk';font-size:clamp(27px,3.5vw,40px);
+  line-height:1.15;letter-spacing:-1.3px;margin:13px 0;
+}
+.uncodemy-ad p{font-size:12px;line-height:1.8;color:var(--muted);max-width:520px;margin-bottom:20px}
+.ad-points{display:flex;gap:17px;flex-wrap:wrap;margin-top:22px}
+.ad-points span{font-size:9px;color:#657087;font-weight:700;display:flex;align-items:center;gap:5px}
+.ad-points i{width:13px;color:var(--green)}
+.ad-visual{
+  position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  transform:rotate(-4deg);
+}
+.ad-mini{
+  min-height:115px;background:#fff;border:1px solid #f2e3d8;
+  border-radius:13px;padding:17px;box-shadow:0 10px 30px #e7782515;
+}
+.ad-mini:nth-child(2){transform:translateY(22px)}
+.ad-mini:nth-child(3){transform:translateY(-10px)}
+.ad-mini i{color:var(--orange);width:21px}
+.ad-mini b{display:block;font-size:11px;margin-top:15px}
+.ad-mini small{font-size:9px;color:var(--muted)}
+
+/* FAQ */
+.faq-list{max-width:780px;margin:auto;display:grid;gap:10px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.faq-question{
+  display:flex;width:100%;justify-content:space-between;gap:15px;
+  padding:17px;border:0;background:#fff;text-align:left;
+  font-size:12px;font-weight:800;color:var(--ink);
+}
+.faq-question i{width:16px;color:var(--orange);transition:.2s;flex-shrink:0}
+.faq-answer{display:none;padding:0 17px 17px;font-size:11px;color:var(--muted);line-height:1.8}
+.faq-item.open .faq-answer{display:block}
+.faq-item.open .faq-question i{transform:rotate(180deg)}
+
+/* FOOTER */
+.footer{background:#111a2e;color:#fff;padding:50px 0 22px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:35px;padding-bottom:35px}
+.footer-brand p{font-size:10px;line-height:1.9;color:#9caac0;max-width:310px;margin-top:14px}
+.footer h4{font-size:11px;margin-bottom:14px}
+.footer-links{display:grid;gap:10px}
+.footer-links a{font-size:10px;color:#a5b1c5}
+.footer-links a:hover{color:#ffad76}
+.footer-bottom{padding-top:20px;border-top:1px solid #ffffff18;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#8794aa;font-size:9px}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(22px);transition:.7s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+
+/* RESPONSIVE */
+@media(max-width:950px){
+  .hero-grid{gap:35px}
+  .hero h1{font-size:49px}
+  .workflow{grid-template-columns:repeat(2,1fr)}
+  .step-card:nth-child(2):after{display:none}
+  .tech-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+  .section{padding:72px 0}
+  .nav-links{
+    display:none;position:absolute;top:75px;left:0;right:0;
+    padding:20px 24px;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;gap:18px;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:5px}
+  .nav-actions .btn{display:none}
+  .menu-toggle{display:grid;place-items:center}
+  .hero{padding:58px 0}
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .hero h1{font-size:48px}
+  .hero-visual{margin:0 12px}
+  .browser-window{transform:none}
+  .tag-one{left:-10px}
+  .tag-two{right:-8px}
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+  .code-layout{grid-template-columns:1fr}
+  .code-sidebar{display:grid;grid-template-columns:repeat(2,1fr)}
+  .code-sidebar-label{grid-column:1/-1}
+  .code-tab{font-size:9px}
+  .uncodemy-ad{grid-template-columns:1fr;padding:29px}
+  .ad-visual{max-width:400px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-brand{grid-column:1/-1}
+}
+@media(max-width:520px){
+  .container{width:calc(100% - 30px)}
+  .hero h1{font-size:40px;letter-spacing:-2px}
+  .hero-description{font-size:13px}
+  .hero-trust{gap:12px}
+  .mock-dashboard{padding:12px}
+  .mock-stat{padding:9px 6px}
+  .mock-stat strong{font-size:17px}
+  .mock-row{font-size:8px;padding:10px 7px}
+  .feature-grid,.workflow,.guide-grid{grid-template-columns:1fr}
+  .step-card:after{display:none}
+  .demo-body{padding:16px}
+  .demo-form{grid-template-columns:1fr}
+  .demo-summary{grid-template-columns:repeat(2,1fr)}
+  .demo-result-row{grid-template-columns:1fr .7fr .6fr;font-size:9px}
+  .architecture{padding:14px}
+  .arch-row{grid-template-columns:1fr}
+  .tech-grid{grid-template-columns:repeat(2,1fr)}
+  .api-row{grid-template-columns:55px 1fr;gap:8px}
+  .api-row p{grid-column:2}
+  .code-sidebar{grid-template-columns:1fr 1fr}
+  .code-window pre{font-size:9px;padding:12px}
+  .uncodemy-ad{padding:24px 19px}
+  .ad-visual{gap:7px}
+  .ad-mini{padding:12px;min-height:100px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:22px}
+  .footer-bottom{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="brand">
+      <div class="brand-icon"><i data-lucide="panels-top-left"></i></div>
+      <div>
+        <div class="brand-name">CrossBrowser<span>Pro</span></div>
+        <span class="brand-sub">AUTOMATED QUALITY ENGINEERING</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#features">Features</a>
+      <a href="#demo">Live Demo</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#technology">Technology</a>
+      <a href="#code">Code Walkthrough</a>
+      <a href="#learning">Learn</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn btn-primary" href="#demo">Try Interactive Demo <i data-lucide="arrow-up-right"></i></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <span class="eyebrow"><i data-lucide="sparkles"></i> NEXT-GENERATION TEST AUTOMATION</span>
+
+      <h1>
+        Test Everywhere.<br>
+        Release With<br>
+        <span>Confidence.</span>
+      </h1>
+
+      <p class="hero-description">
+        CrossBrowser Pro is an automated website testing platform
+        that helps developers discover browser compatibility issues,
+        detect visual differences and validate responsive layouts
+        through one powerful workspace.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#demo" class="btn btn-primary">
+          Explore Live Demo <i data-lucide="arrow-right"></i>
+        </a>
+        <a href="#workflow" class="btn btn-outline">
+          How It Works <i data-lucide="play-circle"></i>
+        </a>
+      </div>
+
+      <div class="hero-trust">
+        <div class="trust-item"><i data-lucide="check-circle"></i> Real browser automation</div>
+        <div class="trust-item"><i data-lucide="shield-check"></i> Evidence-based testing</div>
+        <div class="trust-item"><i data-lucide="code-2"></i> MERN + Playwright</div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="browser-window">
+        <div class="browser-top">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <div class="address-bar">app.crossbrowserpro.local / dashboard</div>
+        </div>
+
+        <div class="mock-dashboard">
+          <div class="mock-top">
+            <div class="mock-title">Quality Overview</div>
+            <div class="mock-live">● SYSTEM ACTIVE</div>
+          </div>
+
+          <div class="mock-stats">
+            <div class="mock-stat"><strong>24</strong><span>Total Checks</span></div>
+            <div class="mock-stat"><strong style="color:#16a36a">20</strong><span>Passed</span></div>
+            <div class="mock-stat orange"><strong>04</strong><span>Failed</span></div>
+          </div>
+
+          <div class="mock-table">
+            <div class="mock-row mock-head">
+              <span>BROWSER</span><span>STATUS</span><span>CHECKS</span>
+            </div>
+            <div class="mock-row">
+              <b>Chromium</b><span class="mock-status pass">PASSED</span><span>8 / 8</span>
+            </div>
+            <div class="mock-row">
+              <b>Firefox</b><span class="mock-status pass">PASSED</span><span>7 / 7</span>
+            </div>
+            <div class="mock-row">
+              <b>WebKit</b><span class="mock-status fail">FAILED</span><span>5 / 9</span>
+            </div>
+          </div>
+
+          <div class="mock-browser-icons" style="margin-top:15px">
+            <span class="browser-chip">CHROMIUM</span>
+            <span class="browser-chip">FIREFOX</span>
+            <span class="browser-chip">WEBKIT</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="floating-tag tag-one"><i data-lucide="check-circle"></i> Browser checks completed</div>
+      <div class="floating-tag tag-two"><i data-lucide="activity"></i> Visual monitoring</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="container trust-inner">
+    <span class="trust-label">POWERED BY MODERN TECHNOLOGY</span>
+    <div class="trust-tech">
+      <span class="tech-word">React.js</span>
+      <span class="tech-word">Node.js</span>
+      <span class="tech-word">MongoDB</span>
+      <span class="tech-word">Express.js</span>
+      <span class="tech-word">Playwright</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">PLATFORM CAPABILITIES</span>
+      <h2>Everything you need for <span class="gradient-text">better testing.</span></h2>
+      <p>Understand website behavior across browsers, find issues faster and keep your application ready for every user.</p>
+    </div>
+
+    <div class="feature-grid">
+
+      <article class="feature-card reveal">
+        <div class="feature-icon"><i data-lucide="globe"></i></div>
+        <h3>Cross-Browser Testing</h3>
+        <p>Execute the same checks across Chromium, Firefox and WebKit browser engines to identify compatibility problems.</p>
+      </article>
+
+      <article class="feature-card reveal">
+        <div class="feature-icon"><i data-lucide="smartphone"></i></div>
+        <h3>Responsive Testing</h3>
+        <p>Check desktop, laptop, tablet and mobile viewport configurations for layout overflow and responsive issues.</p>
+      </article>
+
+      <article class="feature-card reveal">
+        <div class="feature-icon"><i data-lucide="scan-eye"></i></div>
+        <h3>Visual Regression</h3>
+        <p>Capture screenshots, save visual baselines and compare later screenshots to identify pixel-level differences.</p>
+      </article>
+
+      <article class="feature-card reveal">
+        <div class="feature-icon"><i data-lucide="bug"></i></div>
+        <h3>Bug Detection</h3>
+        <p>Collect failed assertions, browser errors, page errors and network failures with useful execution details.</p>
+      </article>
+
+      <article class="feature-card reveal">
+        <div class="feature-icon"><i data-lucide="gauge"></i></div>
+        <h3>Performance Checks</h3>
+        <p>Measure navigation timing and flag slow initial page loads based on configured thresholds.</p>
+      </article>
+
+      <article class="feature-card reveal">
+        <div class="feature-icon"><i data-lucide="file-chart-column"></i></div>
+        <h3>Test Reports</h3>
+        <p>Review browser-wise test summaries, historical executions, screenshots and downloadable PDF reports.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- INTERACTIVE DEMO -->
+<section class="section demo-section" id="demo">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow" style="background:#ffffff14;color:#ffb783">INTERACTIVE PLAYGROUND</span>
+      <h2>See how browser testing <span style="color:#ff9a54">works.</span></h2>
+      <p>Enter a website URL, choose browser engines and explore a sample test report.</p>
+    </div>
+
+    <div class="demo-panel reveal">
+      <div class="demo-panel-head">
+        <div>
+          <strong>CrossBrowser Pro / Test Playground</strong>
+          <div style="margin-top:5px"><span>Configure your sample test execution</span></div>
+        </div>
+        <span>● DEMO ENVIRONMENT</span>
+      </div>
+
+      <div class="demo-body">
+        <label for="demoUrl" style="font-size:10px;font-weight:800;display:block;margin-bottom:8px">TARGET WEBSITE URL</label>
+
+        <div class="demo-form">
+          <input class="demo-input" id="demoUrl" type="url" value="https://uncodemy.com" placeholder="https://example.com">
+          <button class="btn btn-primary" id="runDemo"><i data-lucide="play"></i> Run Sample Test</button>
+        </div>
+
+        <div style="font-size:10px;font-weight:800;margin:19px 0 9px">SELECT BROWSER ENGINES</div>
+
+        <div class="demo-options">
+          <label class="demo-option"><input type="checkbox" value="Chromium" checked> Chromium</label>
+          <label class="demo-option"><input type="checkbox" value="Firefox" checked> Firefox</label>
+          <label class="demo-option"><input type="checkbox" value="WebKit" checked> WebKit</label>
+        </div>
+
+        <div style="font-size:10px;font-weight:800;margin-bottom:9px">SELECT VIEWPORT</div>
+
+        <div class="demo-options">
+          <label class="demo-option"><input type="checkbox" value="Desktop" checked> Desktop</label>
+          <label class="demo-option"><input type="checkbox" value="Tablet"> Tablet</label>
+          <label class="demo-option"><input type="checkbox" value="Mobile" checked> Mobile</label>
+        </div>
+
+        <div class="demo-options">
+          <label class="demo-option"><input type="checkbox" value="Functional" checked> Functional</label>
+          <label class="demo-option"><input type="checkbox" value="Responsive" checked> Responsive</label>
+          <label class="demo-option"><input type="checkbox" value="Visual" checked> Visual</label>
+          <label class="demo-option"><input type="checkbox" value="Performance"> Performance</label>
+        </div>
+
+        <div class="demo-loading" id="demoLoading">Preparing sample browser executions...</div>
+        <div class="demo-progress"><span id="demoProgress"></span></div>
+
+        <div class="demo-results" id="demoResults">
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px">
+            <div>
+              <b style="font-size:13px">Execution summary</b>
+              <p id="demoTarget" style="font-size:9px;color:#8993a4;margin-top:4px"></p>
+            </div>
+            <span class="mock-status pass">SAMPLE REPORT</span>
+          </div>
+
+          <div class="demo-summary">
+            <div class="result-stat"><strong id="totalCount">0</strong><span>Total checks</span></div>
+            <div class="result-stat good"><strong id="passedCount">0</strong><span>Passed</span></div>
+            <div class="result-stat bad"><strong id="failedCount">0</strong><span>Failed</span></div>
+            <div class="result-stat"><strong id="browserCount">0</strong><span>Configurations</span></div>
+          </div>
+
+          <div id="demoResultRows"></div>
+          <p class="demo-footnote">Illustrative sample results only. This standalone landing page does not connect to the Playwright backend or execute real browser tests.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- WORKFLOW -->
+<section class="section" id="workflow">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">HOW IT WORKS</span>
+      <h2>From website URL to <span class="gradient-text">testing report.</span></h2>
+      <p>The complete workflow explained in simple steps for beginners.</p>
+    </div>
+
+    <div class="workflow">
+      <article class="step-card reveal">
+        <div class="step-no">01</div>
+        <h3>Add Your Website</h3>
+        <p>Enter a website URL and create a project. The backend validates the target before saving it.</p>
+      </article>
+
+      <article class="step-card reveal">
+        <div class="step-no">02</div>
+        <h3>Configure Testing</h3>
+        <p>Select browser engines, viewport sizes and testing categories according to your requirements.</p>
+      </article>
+
+      <article class="step-card reveal">
+        <div class="step-no">03</div>
+        <h3>Execute Automation</h3>
+        <p>The Playwright engine launches browsers, navigates to the target and executes automated checks.</p>
+      </article>
+
+      <article class="step-card reveal">
+        <div class="step-no">04</div>
+        <h3>Review Your Report</h3>
+        <p>Review passed and failed tests, screenshots, logs, visual differences and downloadable reports.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<!-- ARCHITECTURE -->
+<section class="section architecture-section">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">SYSTEM ARCHITECTURE</span>
+      <h2>How the complete system <span class="gradient-text">communicates.</span></h2>
+      <p>Every technology has a specific responsibility. Together, they form the complete testing platform.</p>
+    </div>
+
+    <div class="architecture reveal">
+      <div class="arch-box">
+        <b>React.js Frontend</b>
+        <small>Dashboard · Projects · Test configuration · Reports</small>
+      </div>
+      <div class="arch-arrow">↓</div>
+      <div class="arch-box orange">
+        <b>Express.js REST API</b>
+        <small>Authentication · Project routes · Test run routes · Analytics</small>
+      </div>
+      <div class="arch-arrow">↓</div>
+      <div class="arch-row">
+        <div class="arch-box navy">
+          <b>Playwright Engine</b>
+          <small>Chromium · Firefox · WebKit</small>
+        </div>
+        <div class="arch-box">
+          <b>MongoDB Database</b>
+          <small>Users · Projects · Runs · Results · Baselines</small>
+        </div>
+      </div>
+      <div class="arch-arrow">↓</div>
+      <div class="arch-box">
+        <b>Test Evidence & Reporting</b>
+        <small>Screenshots · Logs · Visual diffs · PDF reports</small>
+      </div>
+      <div class="arch-arrow">↓</div>
+      <div class="arch-box orange">
+        <b>React Dashboard Results</b>
+        <small>Browser-wise status · History · Issues · Analytics</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TECHNOLOGY -->
+<section class="section" id="technology">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">TECHNOLOGY STACK</span>
+      <h2>Built with technologies <span class="gradient-text">that matter.</span></h2>
+      <p>Understand what each technology does and why this project uses it.</p>
+    </div>
+
+    <div class="tech-grid">
+      <div class="tech-card reveal"><div class="tech-symbol">Re</div><h3>React.js</h3><p>Frontend interface and components</p></div>
+      <div class="tech-card reveal"><div class="tech-symbol">Ex</div><h3>Express.js</h3><p>Backend REST API routes</p></div>
+      <div class="tech-card reveal"><div class="tech-symbol">No</div><h3>Node.js</h3><p>Server and automation runtime</p></div>
+      <div class="tech-card reveal"><div class="tech-symbol">Mo</div><h3>MongoDB</h3><p>Persistent project and test data</p></div>
+      <div class="tech-card reveal"><div class="tech-symbol">Pw</div><h3>Playwright</h3><p>Real browser automation</p></div>
+      <div class="tech-card reveal"><div class="tech-symbol">Px</div><h3>Pixelmatch</h3><p>Visual screenshot comparison</p></div>
+      <div class="tech-card reveal"><div class="tech-symbol">JWT</div><h3>JWT + Bcrypt</h3><p>Authentication and password security</p></div>
+      <div class="tech-card reveal"><div class="tech-symbol">PDF</div><h3>PDFKit</h3><p>Downloadable test reports</p></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CODE WALKTHROUGH -->
+<section class="section code-section" id="code">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow" style="background:#ffffff14;color:#ffbd8c">LEARN THE SOURCE CODE</span>
+      <h2>Understand the code. <span style="color:#ff9a54">Not just copy it.</span></h2>
+      <p>Explore important source files from the actual project. Each example explains what the code does and why it is used.</p>
+    </div>
+
+    <div class="code-layout reveal">
+
+      <aside class="code-sidebar">
+        <div class="code-sidebar-label">PROJECT SOURCE FILES</div>
+
+        <button class="code-tab active" data-code="engine"><i data-lucide="bot"></i> Playwright Engine</button>
+        <button class="code-tab" data-code="server"><i data-lucide="server"></i> Express Server</button>
+        <button class="code-tab" data-code="auth"><i data-lucide="lock"></i> Authentication</button>
+        <button class="code-tab" data-code="project"><i data-lucide="folder"></i> Project API</button>
+        <button class="code-tab" data-code="database"><i data-lucide="database"></i> Database Model</button>
+        <button class="code-tab" data-code="frontend"><i data-lucide="monitor"></i> React Dashboard</button>
+        <button class="code-tab" data-code="api"><i data-lucide="network"></i> API Integration</button>
+      </aside>
+
+      <div class="code-main">
+        <div class="code-main-head">
+          <strong id="codeFilename">backend/src/services/testEngine.js</strong>
+          <span>JAVASCRIPT / JSX</span>
+        </div>
+
+        <div class="code-description">
+          <h3 id="codeTitle">The Playwright Testing Engine</h3>
+          <p id="codeIntro">This is the core of CrossBrowser Pro. It launches browser engines, opens the target website and executes automated checks.</p>
+        </div>
+
+        <div class="code-window">
+          <div class="code-window-head">● ● ● &nbsp; Source code preview</div>
+          <pre><code id="codeContent"></code></pre>
+        </div>
+
+        <div class="code-explain">
+          <b>WHY ARE WE USING THIS?</b>
+          <p id="codeExplanation"></p>
+        </div>
+
+        <div style="padding:0 14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <span style="font-size:9px;color:#8d9bb1">Selected source excerpt from the project</span>
+          <button class="copy-code" id="copyCode"><i data-lucide="copy" style="width:12px;vertical-align:middle"></i> Copy code</button>
+        </div>
+
+      </div>
+    </div>
+
+    <div style="margin-top:18px;text-align:center;color:#a9b5c9;font-size:10px;line-height:1.8">
+      The source explorer presents important implementation excerpts and explanations.
+      The complete application source remains organized in its original frontend and backend folders.
+    </div>
+  </div>
+</section>
+
+
+<!-- API DOCUMENTATION -->
+<section class="section">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">BACKEND API REFERENCE</span>
+      <h2>How the frontend communicates <span class="gradient-text">with the backend.</span></h2>
+      <p>REST APIs connect the user interface with authentication, projects, automation and analytics.</p>
+    </div>
+
+    <div class="api-list reveal">
+      <div class="api-row"><span class="method get">GET</span><code>/api/health</code><p>Check whether the backend service is running.</p></div>
+      <div class="api-row"><span class="method post">POST</span><code>/api/auth/register</code><p>Create a new user account.</p></div>
+      <div class="api-row"><span class="method post">POST</span><code>/api/auth/login</code><p>Authenticate a user and issue a JWT.</p></div>
+      <div class="api-row"><span class="method get">GET</span><code>/api/projects</code><p>Retrieve projects belonging to the logged-in user.</p></div>
+      <div class="api-row"><span class="method post">POST</span><code>/api/projects</code><p>Create a new website testing project.</p></div>
+      <div class="api-row"><span class="method get">GET</span><code>/api/runs</code><p>Retrieve previous test executions.</p></div>
+      <div class="api-row"><span class="method post">POST</span><code>/api/runs</code><p>Configure and queue a new browser test run.</p></div>
+      <div class="api-row"><span class="method get">GET</span><code>/api/analytics/overview</code><p>Retrieve dashboard statistics and recent activity.</p></div>
+      <div class="api-row"><span class="method get">GET</span><code>/api/runs/:id/report.pdf</code><p>Download a test execution report.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- BEGINNER GUIDE -->
+<section class="section" id="learning">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">BEGINNER FRIENDLY GUIDE</span>
+      <h2>Start the project <span class="gradient-text">step by step.</span></h2>
+      <p>You do not need Docker. Run the application locally using Node.js, npm and MongoDB.</p>
+    </div>
+
+    <div class="guide-grid">
+
+      <div class="guide-card reveal">
+        <h3><i data-lucide="download"></i> Step 01 – Install requirements</h3>
+        <p>Install Node.js (recommended Node.js 22 LTS) and MongoDB Community Server, or create a MongoDB Atlas database.</p>
+        <pre>node -v
+npm -v</pre>
+        <div class="hint">These commands check whether Node.js and npm are installed correctly.</div>
+      </div>
+
+      <div class="guide-card reveal">
+        <h3><i data-lucide="database"></i> Step 02 – Configure MongoDB</h3>
+        <p>Start your local MongoDB service or use your Atlas connection URI in the backend environment file.</p>
+        <pre>MONGO_URI=mongodb://127.0.0.1:27017/crossbrowser_pro
+JWT_SECRET=your_unique_secret_at_least_32_characters</pre>
+        <div class="hint">Never publish your real database credentials or JWT secret.</div>
+      </div>
+
+      <div class="guide-card reveal">
+        <h3><i data-lucide="terminal"></i> Step 03 – Install backend</h3>
+        <p>Open a terminal inside the backend folder and install dependencies and browser binaries.</p>
+        <pre>cd backend
+npm install
+npx playwright install chromium firefox webkit
+npm run dev</pre>
+        <div class="hint">The backend normally runs on port 5000.</div>
+      </div>
+
+      <div class="guide-card reveal">
+        <h3><i data-lucide="monitor"></i> Step 04 – Start frontend</h3>
+        <p>Open a second terminal, enter the frontend directory and start the Vite development server.</p>
+        <pre>cd frontend
+npm install
+npm run dev</pre>
+        <div class="hint">Open http://localhost:5173 in your browser.</div>
+      </div>
+
+      <div class="guide-card reveal">
+        <h3><i data-lucide="user-check"></i> Step 05 – Create your account</h3>
+        <p>Register a new account or seed local demo data. Then log in to the CrossBrowser Pro dashboard.</p>
+        <pre>cd backend
+npm run seed</pre>
+        <div class="hint">Demo login: demo@crossbrowser.pro / Demo@12345 (after seeding).</div>
+      </div>
+
+      <div class="guide-card reveal">
+        <h3><i data-lucide="flask-conical"></i> Step 06 – Run your first test</h3>
+        <p>Create a project, select browsers and viewport sizes, choose test categories and start an execution.</p>
+        <pre>Chromium + Firefox + WebKit
+Desktop + Mobile
+Functional + Responsive + Visual</pre>
+        <div class="hint">Actual results are generated by the backend Playwright engine.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- UNCODEMY ADVERTISEMENT -->
+<section class="ad-section" id="uncodemy">
+  <div class="container">
+    <div class="uncodemy-ad reveal">
+
+      <div>
+        <img
+          class="uc-logo"
+          src="https://uncodemy.com/uc-layout/img/Logo.webp"
+          alt="Uncodemy official logo"
+          onerror="this.style.display='none'"
+        >
+
+        <div class="ad-tag">BUILD SKILLS. BUILD YOUR FUTURE.</div>
+
+        <h2>Take your tech journey<br>to the <span class="gradient-text">next level.</span></h2>
+
+        <p>
+          Want to learn Full Stack Development, Software Testing,
+          Automation Testing, Data Science or other in-demand
+          technologies? Explore learning opportunities with Uncodemy.
+        </p>
+
+        <a
+          class="btn btn-primary"
+          href="https://uncodemy.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Explore More Courses <i data-lucide="external-link"></i>
+        </a>
+
+        <div class="ad-points">
+          <span><i data-lucide="check-circle"></i> Practical learning</span>
+          <span><i data-lucide="check-circle"></i> Industry-oriented skills</span>
+          <span><i data-lucide="check-circle"></i> Career development</span>
+        </div>
+      </div>
+
+      <div class="ad-visual">
+        <div class="ad-mini">
+          <i data-lucide="code-2"></i>
+          <b>Full Stack Development</b>
+          <small>Build real applications</small>
+        </div>
+        <div class="ad-mini">
+          <i data-lucide="bug"></i>
+          <b>Software Testing</b>
+          <small>Test with confidence</small>
+        </div>
+        <div class="ad-mini">
+          <i data-lucide="brain-circuit"></i>
+          <b>Artificial Intelligence</b>
+          <small>Explore new technologies</small>
+        </div>
+        <div class="ad-mini">
+          <i data-lucide="chart-no-axes-combined"></i>
+          <b>Data Analytics</b>
+          <small>Learn from data</small>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- FAQ -->
+<section class="section">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">COMMON QUESTIONS</span>
+      <h2>Understand the project <span class="gradient-text">better.</span></h2>
+      <p>Quick answers to common questions about CrossBrowser Pro.</p>
+    </div>
+
+    <div class="faq-list reveal">
+
+      <div class="faq-item">
+        <button class="faq-question">What is CrossBrowser Pro? <i data-lucide="chevron-down"></i></button>
+        <div class="faq-answer">CrossBrowser Pro is a MERN-stack-based automated testing platform that uses Playwright to test websites across Chromium, Firefox and WebKit browser engines.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Does it perform real browser testing? <i data-lucide="chevron-down"></i></button>
+        <div class="faq-answer">Yes. The actual application backend launches Playwright browsers and performs configured checks. The interactive demo on this landing page is only a sample simulation.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">What is visual regression testing? <i data-lucide="chevron-down"></i></button>
+        <div class="faq-answer">Visual regression testing compares a new screenshot with a saved baseline to identify visual changes. CrossBrowser Pro uses Pixelmatch for pixel comparison.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Can beginners use this project? <i data-lucide="chevron-down"></i></button>
+        <div class="faq-answer">Yes. The project includes an understandable React frontend, Express APIs, MongoDB models and a Playwright automation engine. The code walkthrough explains the main modules.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Does it require Docker? <i data-lucide="chevron-down"></i></button>
+        <div class="faq-answer">No. You can run the application directly using Node.js, npm and MongoDB Community Server or MongoDB Atlas.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Does mobile testing use real phones? <i data-lucide="chevron-down"></i></button>
+        <div class="faq-answer">The included mobile and tablet tests use browser viewport and device-scale emulation. They are not remote physical-device tests.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <div class="brand-icon"><i data-lucide="panels-top-left"></i></div>
+          <div class="brand-name" style="color:white">CrossBrowser<span>Pro</span></div>
+        </a>
+        <p>
+          A modern cross-browser testing platform built to help
+          developers identify compatibility issues, improve
+          application quality and release with confidence.
+        </p>
+      </div>
+
+      <div>
+        <h4>EXPLORE</h4>
+        <div class="footer-links">
+          <a href="#features">Platform Features</a>
+          <a href="#demo">Interactive Demo</a>
+          <a href="#workflow">How It Works</a>
+          <a href="#technology">Technology Stack</a>
+          <a href="#code">Code Walkthrough</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>RESOURCES</h4>
+        <div class="footer-links">
+          <a href="#learning">Installation Guide</a>
+          <a href="#code">Source Code Learning</a>
+          <a href="#uncodemy">Uncodemy Courses</a>
+          <a href="https://playwright.dev/docs/intro" target="_blank" rel="noopener">Playwright Docs ↗</a>
+          <a href="https://uncodemy.com/" target="_blank" rel="noopener">Uncodemy ↗</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> CrossBrowser Pro. Project showcase.</span>
+      <span>Built with MERN Stack & Playwright</span>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+/* =========================================
+   CROSSBROWSER PRO LANDING PAGE JAVASCRIPT
+========================================= */
+
+lucide.createIcons();
+
+/* MOBILE NAVIGATION */
+
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  const icon = menuToggle.querySelector('i');
+  icon.setAttribute(
+    'data-lucide',
+    navLinks.classList.contains('open') ? 'x' : 'menu'
+  );
+  lucide.createIcons();
+});
+
+document.querySelectorAll('#navLinks a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuToggle.querySelector('i').setAttribute('data-lucide','menu');
+    lucide.createIcons();
+  });
+});
+
+
+/* SCROLL REVEAL */
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+
+/* INTERACTIVE SAMPLE TEST DEMO */
+
+const runButton = document.getElementById('runDemo');
+const loading = document.getElementById('demoLoading');
+const progress = document.getElementById('demoProgress');
+const results = document.getElementById('demoResults');
+
+function wait(ms){
+  return new Promise(resolve => setTimeout(resolve,ms));
+}
+
+runButton.addEventListener('click', async () => {
+
+  const urlInput = document.getElementById('demoUrl');
+  const url = urlInput.value.trim();
+
+  let parsed;
+
+  try{
+    parsed = new URL(url);
+    if(!['http:','https:'].includes(parsed.protocol)) throw new Error();
+  }catch{
+    alert('Please enter a valid HTTP or HTTPS website URL.');
+    urlInput.focus();
+    return;
+  }
+
+  const selectedBrowsers = [
+    ...document.querySelectorAll('input[type="checkbox"]:checked')
+  ].filter(input =>
+    ['Chromium','Firefox','WebKit'].includes(input.value)
+  ).map(input => input.value);
+
+  const selectedViewports = [
+    ...document.querySelectorAll('input[type="checkbox"]:checked')
+  ].filter(input =>
+    ['Desktop','Tablet','Mobile'].includes(input.value)
+  ).map(input => input.value);
+
+  const selectedCategories = [
+    ...document.querySelectorAll('input[type="checkbox"]:checked')
+  ].filter(input =>
+    ['Functional','Responsive','Visual','Performance'].includes(input.value)
+  ).map(input => input.value);
+
+  if(!selectedBrowsers.length || !selectedViewports.length || !selectedCategories.length){
+    alert('Select at least one browser, viewport and test category.');
+    return;
+  }
+
+  runButton.disabled = true;
+  runButton.style.opacity = '.65';
+  loading.classList.add('show');
+  results.classList.remove('show');
+  progress.style.width = '0%';
+
+  const combinations = selectedBrowsers.length * selectedViewports.length;
+
+  for(let i=1;i<=4;i++){
+    await wait(300);
+    progress.style.width = (i*25)+'%';
+  }
+
+  const total = combinations * selectedCategories.length;
+  const failed = Math.max(0,Math.min(total,Math.floor(total*.12)));
+  const passed = total - failed;
+
+  document.getElementById('totalCount').textContent = total;
+  document.getElementById('passedCount').textContent = passed;
+  document.getElementById('failedCount').textContent = failed;
+  document.getElementById('browserCount').textContent = combinations;
+  document.getElementById('demoTarget').textContent = parsed.hostname;
+
+  const rows = document.getElementById('demoResultRows');
+  rows.innerHTML = '';
+
+  selectedBrowsers.forEach((browser,index) => {
+    const status = index === selectedBrowsers.length-1 && selectedBrowsers.length > 1
+      ? 'Review'
+      : 'Passed';
+
+    const css = status === 'Passed' ? 'pass' : 'fail';
+
+    const row = document.createElement('div');
+    row.className = 'demo-result-row';
+
+    const name = document.createElement('b');
+    name.textContent = browser;
+
+    const badge = document.createElement('span');
+    badge.className = 'mock-status ' + css;
+    badge.textContent = status.toUpperCase();
+
+    const count = document.createElement('span');
+    count.textContent = selectedViewports.length + ' viewport(s)';
+
+    row.append(name,badge,count);
+    rows.appendChild(row);
+  });
+
+  await wait(300);
+
+  loading.classList.remove('show');
+  results.classList.add('show');
+
+  runButton.disabled = false;
+  runButton.style.opacity = '1';
+
+});
+
+
+/* CODE WALKTHROUGH SOURCE EXCERPTS */
+
+const codeExamples = {
+
+  engine:{
+    file:'backend/src/services/testEngine.js',
+    title:'The Playwright Testing Engine',
+    intro:'This service launches the browser engine, opens a page and performs the configured automated checks.',
+    explanation:'We import Chromium, Firefox and WebKit from Playwright so the same website can be inspected in different browser engines. browser.launch() starts the browser, newContext() creates an isolated session and newPage() opens a tab. This is the central automation layer.',
+    code:`import { chromium, firefox, webkit } from 'playwright';
+
+const BROWSER_TYPES = {
+  chromium,
+  firefox,
+  webkit
+};
+
+const VIEWPORTS = {
+  desktop: { width: 1440, height: 900 },
+  laptop: { width: 1280, height: 800 },
+  tablet: { width: 768, height: 1024 },
+  mobile: { width: 390, height: 844 }
+};
+
+async function testWebsite(browserName, viewportName, url) {
+  const browser = await BROWSER_TYPES[browserName].launch({
+    headless: true
+  });
+
+  try {
+    const context = await browser.newContext({
+      viewport: VIEWPORTS[viewportName]
+    });
+
+    const page = await context.newPage();
+
+    const response = await page.goto(url, {
+      waitUntil: 'domcontentloaded',
+      timeout: 30000
+    });
+
+    const title = await page.title();
+
+    const bodyExists = await page.locator('body').count() > 0;
+
+    return {
+      title,
+      status: response?.status(),
+      bodyExists
+    };
+
+  } finally {
+    await browser.close();
+  }
+}`
+  },
+
+  server:{
+    file:'backend/src/server.js',
+    title:'Express Backend Server',
+    intro:'The server is the entry point of the backend. It configures middleware, connects the database and registers API routes.',
+    explanation:'Express creates the HTTP server. CORS controls which frontend origins can access it. express.json() reads JSON request bodies. Authentication middleware protects private routes. connectDatabase() establishes the MongoDB connection before the server starts.',
+    code:`import 'dotenv/config';
+import express from 'express';
+import cors from 'cors';
+
+import { connectDatabase } from './config/db.js';
+import authRoutes from './routes/auth.js';
+import projectRoutes from './routes/projects.js';
+import runRoutes from './routes/runs.js';
+import { requireAuth } from './middleware/auth.js';
+
+const app = express();
+
+app.use(cors({
+  origin: process.env.CLIENT_ORIGIN
+}));
+
+app.use(express.json());
+
+app.get('/api/health', (req, res) => {
+  res.json({
+    success: true,
+    service: 'CrossBrowser Pro API',
+    status: 'healthy'
+  });
+});
+
+app.use('/api/auth', authRoutes);
+app.use('/api/projects', requireAuth, projectRoutes);
+app.use('/api/runs', requireAuth, runRoutes);
+
+async function start() {
+  await connectDatabase();
+
+  app.listen(5000, () => {
+    console.log('API running on port 5000');
+  });
+}
+
+start();`
+  },
+
+  auth:{
+    file:'backend/src/routes/auth.js',
+    title:'Authentication and JWT',
+    intro:'This module registers users, verifies login credentials and creates secure authentication tokens.',
+    explanation:'bcrypt hashes passwords so plain-text passwords are not stored in the database. During login bcrypt.compare() checks the submitted password against the stored hash. JWT provides a signed token that the frontend sends with protected API requests.',
+    code:`import { Router } from 'express';
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+import User from '../models/User.js';
+
+const router = Router();
+
+const issueToken = user =>
+  jwt.sign(
+    { sub: user._id.toString() },
+    process.env.JWT_SECRET,
+    { expiresIn: '7d' }
+  );
+
+router.post('/register', async (req, res) => {
+  const { name, email, password } = req.body;
+
+  const passwordHash = await bcrypt.hash(password, 12);
+
+  const user = await User.create({
+    name,
+    email,
+    passwordHash
+  });
+
+  res.status(201).json({
+    success: true,
+    token: issueToken(user),
+    user: {
+      id: user._id,
+      name: user.name,
+      email: user.email
+    }
+  });
+});
+
+router.post('/login', async (req, res) => {
+  const user = await User.findOne({
+    email: req.body.email
+  }).select('+passwordHash');
+
+  if (
+    !user ||
+    !(await bcrypt.compare(req.body.password, user.passwordHash))
+  ) {
+    return res.status(401).json({
+      success: false,
+      message: 'Invalid credentials'
+    });
+  }
+
+  res.json({
+    success: true,
+    token: issueToken(user)
+  });
+});
+
+export default router;`
+  },
+
+  project:{
+    file:'backend/src/routes/projects.js',
+    title:'Project Management API',
+    intro:'This API allows authenticated users to create, read, update and delete their website testing projects.',
+    explanation:'Mongoose communicates with MongoDB. The owner field ensures users access only their own projects. validateTargetUrl() checks the submitted target URL before it is saved. Ownership checks are important for data isolation.',
+    code:`import { Router } from 'express';
+import Project from '../models/Project.js';
+import { validateTargetUrl } from '../utils/validateTargetUrl.js';
+
+const router = Router();
+
+router.get('/', async (req, res) => {
+  const projects = await Project.find({
+    owner: req.user._id
+  }).sort({ updatedAt: -1 }).lean();
+
+  res.json({
+    success: true,
+    projects
+  });
+});
+
+router.post('/', async (req, res) => {
+  const name = String(req.body.name || '').trim();
+
+  if (name.length < 2) {
+    return res.status(400).json({
+      success: false,
+      message: 'Project name is required.'
+    });
+  }
+
+  const url = await validateTargetUrl(req.body.url);
+
+  const project = await Project.create({
+    owner: req.user._id,
+    name,
+    url
+  });
+
+  res.status(201).json({
+    success: true,
+    project
+  });
+});
+
+export default router;`
+  },
+
+  database:{
+    file:'backend/src/models/TestRun.js',
+    title:'MongoDB Test Run Model',
+    intro:'The TestRun model defines how test execution information is stored in MongoDB.',
+    explanation:'A Mongoose schema describes the structure of a database document. We save the project owner, browser configuration, viewport choices, test categories, execution status and result summary. This allows the dashboard to retrieve historical test runs.',
+    code:`import mongoose from 'mongoose';
+
+const resultSchema = new mongoose.Schema({
+  browser: String,
+  device: String,
+  status: {
+    type: String,
+    enum: ['queued', 'running', 'passed', 'failed', 'error', 'cancelled']
+  },
+  durationMs: Number,
+  screenshot: String,
+  tests: [{
+    id: String,
+    name: String,
+    category: String,
+    status: String,
+    message: String,
+    durationMs: Number
+  }]
+}, { _id: false });
+
+const testRunSchema = new mongoose.Schema({
+  owner: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+    required: true
+  },
+  project: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Project',
+    required: true
+  },
+  browsers: [String],
+  viewports: [String],
+  categories: [String],
+  status: {
+    type: String,
+    default: 'queued'
+  },
+  results: [resultSchema],
+  summary: {
+    total: { type: Number, default: 0 },
+    passed: { type: Number, default: 0 },
+    failed: { type: Number, default: 0 }
+  }
+}, { timestamps: true });
+
+export default mongoose.model('TestRun', testRunSchema);`
+  },
+
+  frontend:{
+    file:'frontend/src/pages/DashboardPage.jsx',
+    title:'React Dashboard and API Data',
+    intro:'The dashboard loads project information and testing analytics from the Express backend.',
+    explanation:'useState stores the data used by the UI. useEffect triggers the initial API request. Promise.all() loads analytics and project data together. When the response arrives, setOverview() and setProjects() update React state and the dashboard re-renders.',
+    code:`import { useEffect, useState } from 'react';
+import { api } from '../api.js';
+
+export default function DashboardPage() {
+  const [overview, setOverview] = useState(null);
+  const [projects, setProjects] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  async function loadDashboard() {
+    try {
+      const [overviewRes, projectRes] =
+        await Promise.all([
+          api.get('/analytics/overview'),
+          api.get('/projects')
+        ]);
+
+      setOverview(overviewRes.data.overview);
+      setProjects(projectRes.data.projects);
+
+    } catch (error) {
+      console.error('Dashboard loading failed:', error);
+
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    loadDashboard();
+  }, []);
+
+  return (
+    <main>
+      <h1>Quality Overview</h1>
+
+      {loading ? (
+        <p>Loading dashboard...</p>
+      ) : (
+        <>
+          <p>Projects: {projects.length}</p>
+          <p>Total runs: {overview?.totalRuns}</p>
+          <p>Passed: {overview?.passed}</p>
+          <p>Failed: {overview?.failed}</p>
+        </>
+      )}
+    </main>
+  );
+}`
+  },
+
+  api:{
+    file:'frontend/src/api.js',
+    title:'Frontend API Integration',
+    intro:'This is the communication layer between React and the backend REST API.',
+    explanation:'Axios sends HTTP requests. The request interceptor attaches the JWT token to protected API calls. This avoids manually adding the Authorization header in every component. The backend authentication middleware verifies that token.',
+    code:`import axios from 'axios';
+
+export const api = axios.create({
+  baseURL:
+    import.meta.env.VITE_API_URL ||
+    'http://localhost:5000/api',
+  timeout: 30000
+});
+
+api.interceptors.request.use(config => {
+  const token = localStorage.getItem('cbp_token');
+
+  if (token) {
+    config.headers.Authorization = \`Bearer \${token}\`;
+  }
+
+  return config;
+});
+
+export function getError(error) {
+  return (
+    error.response?.data?.message ||
+    error.message ||
+    'Something went wrong'
+  );
+}
+
+// Example usage:
+//
+// const response = await api.get('/projects');
+// const projects = response.data.projects;`
+  }
+
+};
+
+const codeTabs = document.querySelectorAll('.code-tab');
+const codeFilename = document.getElementById('codeFilename');
+const codeTitle = document.getElementById('codeTitle');
+const codeIntro = document.getElementById('codeIntro');
+const codeExplanation = document.getElementById('codeExplanation');
+const codeContent = document.getElementById('codeContent');
+
+let currentCode = '';
+
+function showCode(key){
+
+  const item = codeExamples[key];
+
+  if(!item) return;
+
+  currentCode = item.code;
+
+  codeFilename.textContent = item.file;
+  codeTitle.textContent = item.title;
+  codeIntro.textContent = item.intro;
+  codeExplanation.textContent = item.explanation;
+  codeContent.textContent = item.code;
+
+  codeTabs.forEach(tab => {
+    tab.classList.toggle('active',tab.dataset.code === key);
+  });
+
+}
+
+codeTabs.forEach(tab => {
+  tab.addEventListener('click',() => showCode(tab.dataset.code));
+});
+
+showCode('engine');
+
+
+/* COPY CODE */
+
+document.getElementById('copyCode').addEventListener('click',async () => {
+
+  try{
+    await navigator.clipboard.writeText(currentCode);
+
+    const button = document.getElementById('copyCode');
+    button.textContent = 'Copied!';
+
+    setTimeout(() => {
+      button.innerHTML = '<i data-lucide="copy" style="width:12px;vertical-align:middle"></i> Copy code';
+      lucide.createIcons();
+    },1500);
+
+  }catch{
+    alert('Clipboard access unavailable. Select and copy the code manually.');
+  }
+
+});
+
+
+/* FAQ ACCORDION */
+
+document.querySelectorAll('.faq-question').forEach(button => {
+
+  button.addEventListener('click',() => {
+
+    const item = button.closest('.faq-item');
+
+    item.classList.toggle('open');
+
+  });
+
+});
+
+
+/* CURRENT YEAR */
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
